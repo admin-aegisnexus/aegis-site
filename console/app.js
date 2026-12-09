@@ -288,6 +288,34 @@ document.addEventListener('DOMContentLoaded', () => {
         statusSubEl.innerText = defenseState.subtext;
       }
 
+      const dockEl = document.querySelector('.bottom-dock');
+      const dockIconEl = document.getElementById('dock-status-icon');
+      const dockTitleEl = document.getElementById('dock-status-title');
+      const dockDescEl = document.getElementById('dock-status-desc');
+      if (dockIconEl && dockTitleEl && dockDescEl) {
+        if (defenseState.label === 'LOCKDOWN ACTIVE') {
+          if (dockEl) dockEl.className = 'bottom-dock dock-red';
+          dockIconEl.innerText = '🚨';
+          dockTitleEl.innerText = 'Fleet Status: Lockdown Active';
+          dockDescEl.innerText = defenseState.subtext;
+        } else if (defenseState.label === 'MONITORING DOWN') {
+          if (dockEl) dockEl.className = 'bottom-dock dock-red';
+          dockIconEl.innerText = '⚠️';
+          dockTitleEl.innerText = 'Fleet Status: Monitoring Down';
+          dockDescEl.innerText = 'Sentinel heartbeat interrupted — remote lockdown unavailable until reach-back restores.';
+        } else if (defenseState.isDaemonActive) {
+          if (dockEl) dockEl.className = 'bottom-dock dock-green';
+          dockIconEl.innerText = '🛡️';
+          dockTitleEl.innerText = 'Fleet Status: Sentinel Active';
+          dockDescEl.innerText = 'Active Sentinel daemon verified — remote device lockdown ready.';
+        } else {
+          if (dockEl) dockEl.className = 'bottom-dock';
+          dockIconEl.innerText = '⚠️';
+          dockTitleEl.innerText = 'Fleet Status: Normal';
+          dockDescEl.innerText = '[GATED] Device lockdown requires active Sentinel daemon client.';
+        }
+      }
+
       const lastActiveEl = document.getElementById('val-last-active');
       if (lastActiveEl && data.last_active) {
       let activeText = `🕒 Last active: ${data.last_active}`;

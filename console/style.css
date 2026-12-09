@@ -482,6 +482,17 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bottom-dock.dock-green {
+  background: #064e3b;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.bottom-dock.dock-red {
+  background: #450a0a;
+  border-color: rgba(239, 68, 68, 0.4);
 }
 
 .dock-status {

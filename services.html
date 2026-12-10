@@ -16,6 +16,13 @@
         .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .def-item h3 { color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
 
+        /* DailySpark Scoring & Console Preview */
+        .preview-section { background: var(--slate); border: 1px solid #ddd; border-left: 6px solid var(--gold); border-radius: 10px; padding: 2rem; margin: 3rem 0; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: center; }
+        .preview-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; }
+        .preview-card h3 { color: var(--navy); margin-top: 0; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+        .console-shot { width: 100%; border-radius: 8px; border: 2px solid var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,0.15); display: block; }
+
         /* Table Styling */
         .service-table { width: 100%; border-collapse: collapse; margin: 3rem 0; font-size: 0.95rem; }
         .service-table th, .service-table td { padding: 15px; border: 1px solid #ddd; text-align: center; }
@@ -60,6 +67,27 @@
               </div>
           </div>
       </div>
+
+    <!-- DailySpark Readiness Score & Observer Console Preview -->
+    <section class="preview-section">
+        <h2 style="color: var(--navy); margin-top: 0;">How DailySpark & the Observer Console Work Together</h2>
+        <div class="preview-grid">
+            <div class="preview-card">
+                <h3>5-Minute Daily Readiness Score (0–100)</h3>
+                <p>Every daily check-in blends five quick, interactive modules designed to keep digital habits sharp without medical labels or complex jargon:</p>
+                <ul style="padding-left: 1.2rem; margin-bottom: 0;">
+                    <li><strong>Ripped From the Headlines:</strong> <em>SentryAlert</em> briefings and interactive <em>ScamSandbox</em> drills modeled directly on active fraud schemes.</li>
+                    <li><strong>Weekly Refreshed Challenges:</strong> <em>Hardware Puzzles</em>, <em>Icon Matching</em>, and plain-English <em>IT Quizzes</em> expanded on a regular schedule.</li>
+                    <li><strong>35-Day Confidence Trend:</strong> Each completed session updates a simple 0–100 Daily Readiness Score so pilots and family Observers can track consistency over time.</li>
+                </ul>
+            </div>
+            <div class="preview-card">
+                <h3>Aegis Nexus Console (Observer View)</h3>
+                <p style="font-size: 0.92rem; margin-top: 0;">Managed fleet tablets sync anonymized readiness scores, daily completion streaks, and Sentinel protection status to a private family dashboard—offering peace of mind without exposing private messages or browsing history.</p>
+                <img src="assets/console_preview.png" alt="Aegis Nexus Console preview showing Readiness Score 94/100, Pilot Linked protection status, and device check-in telemetry" class="console-shot">
+            </div>
+        </div>
+    </section>
 
       <!-- Service Matrix Table -->
       <h2>Hardware & Deployment Matrix</h2>

@@ -5,23 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services | AegisNexus</title>
     <style>
-        :root { --navy: #001f3f; --gold: #D4AF37; --slate: #f4f7f6; --text: #333; }
+        :root { --navy: #001f3f; --gold: #D4AF37; --slate: #f4f7f6; --text: #333; --public-blue: #1a5f7a; }
         body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); background-color: white; line-height: 1.6; }
         header { background: var(--navy); color: var(--gold); padding: 3rem 2rem; text-align: center; border-bottom: 5px solid var(--gold); }
         .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
         h1 { font-size: 2.5rem; letter-spacing: 4px; margin: 0; }
-        
-        /* Service Definitions Section */
-        .definitions { margin-bottom: 4rem; }
-        .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .def-item h3 { color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
 
-        /* DailySpark Scoring & Console Preview */
+        /* Badges & Legend */
+        .badge-legend { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; background: var(--slate); border: 1px solid #ddd; border-radius: 8px; padding: 0.9rem 1.25rem; margin-bottom: 2.5rem; font-size: 0.9rem; }
+        .badge-legend .badge { margin-left: 0; margin-right: 0.5rem; }
+        .badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.75rem; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; vertical-align: middle; margin-left: 0.5rem; }
+        .badge-public { background: var(--public-blue); color: #fff; border: 1px solid var(--gold); }
+        .badge-fleet { background: var(--navy); color: var(--gold); border: 1px solid var(--gold); }
+
+        /* Service Definitions Section */
+        .definitions { margin-bottom: 3rem; }
+        .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .def-item h3 { color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 5px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
+
+        /* DailySpark & Observer Console Preview */
         .preview-section { background: var(--slate); border: 1px solid #ddd; border-left: 6px solid var(--gold); border-radius: 10px; padding: 2rem; margin: 3rem 0; }
-        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: center; }
-        .preview-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; }
-        .preview-card h3 { color: var(--navy); margin-top: 0; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
-        .console-shot { width: 100%; border-radius: 8px; border: 2px solid var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,0.15); display: block; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: stretch; }
+        .preview-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; }
+        .preview-card h3 { color: var(--navy); margin-top: 0; border-bottom: 2px solid var(--gold); padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
+        .console-shot { width: 100%; border-radius: 8px; border: 2px solid var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,0.15); display: block; margin-top: 1rem; }
+        .btn-inline { display: inline-block; background: var(--navy); color: var(--gold); border: 2px solid var(--gold); padding: 0.65rem 1.25rem; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: auto; text-align: center; }
+        .btn-inline:hover { background: var(--gold); color: var(--navy); }
 
         /* Table Styling */
         .service-table { width: 100%; border-collapse: collapse; margin: 3rem 0; font-size: 0.95rem; }
@@ -29,13 +38,6 @@
         .service-table th { background-color: var(--navy); color: var(--gold); }
         .service-table tr:nth-child(even) { background-color: var(--slate); }
 
-        /* Pricing Section */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .card { border: 2px solid #ddd; border-radius: 10px; padding: 2rem; text-align: center; display: flex; flex-direction: column; }
-        .card.featured { border-color: var(--gold); }
-        .btn { display: block; background: var(--navy); color: var(--gold); border: 2px solid var(--gold); padding: 0.7rem; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: auto; }
-        .btn:hover { background: var(--gold); color: var(--navy); }
-        
         /* Footer Styling */
         footer { background: var(--navy); color: #fff; text-align: center; padding: 2rem; margin-top: 4rem; }
         .back-link { color: var(--gold); text-decoration: none; font-weight: bold; }
@@ -49,110 +51,122 @@
 
 <div class="container">
 
+    <!-- Legend Bar -->
+    <div class="badge-legend">
+        <strong>Availability Key:</strong>
+        <span><span class="badge badge-public">Public + Fleet</span> Available in the standalone Google Play app and managed Fleet deployments.</span>
+        <span><span class="badge badge-fleet">Fleet Only</span> Exclusive to managed Aegis Nexus Fleet devices.</span>
+    </div>
+
     <!-- Definitions Section -->
     <div class="definitions">
-          <h2>Core Defense Components</h2>
-          <div class="def-grid">
-              <div class="def-item">
-                  <h3>Aegis Titan</h3>
-                  <p>A private, local AI engine that processes tasks on isolated infrastructure. Titan processes your data locally so sensitive interaction history never routes through public AI model-training clouds. Supporting platform telemetry uses encrypted edge routing with zero storage of personal communications.</p>
-              </div>
-              <div class="def-item">
-                  <h3>Aegis Sentinel</h3>
-                  <p>Assistive behavioral intent monitoring for managed Aegis devices. Sentinel acts as a safety net against digital coercion, flagging unauthorized remote-access triggers (like AnyDesk prompts) and deceptive browser redirects before damage occurs.</p>
-              </div>
-              <div class="def-item">
-                  <h3>DailySpark</h3>
-                  <p>A guided interface for your daily routine. DailySpark helps users build sharp defense habits through daily modules designed to reinforce scam pattern recognition, reaction speed, and digital safety.</p>
-              </div>
-          </div>
-      </div>
+        <h2>Core Defense Components</h2>
+        <div class="def-grid">
+            <div class="def-item">
+                <h3>Aegis Titan <span class="badge badge-fleet">Fleet Only</span></h3>
+                <p>A private, local AI engine that processes tasks on isolated infrastructure. Titan processes your data locally so sensitive interaction history never routes through public AI model-training clouds. Supporting platform telemetry uses encrypted edge routing with zero storage of personal communications.</p>
+            </div>
+            <div class="def-item">
+                <h3>Aegis Sentinel <span class="badge badge-fleet">Fleet Only</span></h3>
+                <p>Assistive behavioral intent monitoring for managed Aegis devices. Sentinel acts as a safety net against digital coercion, flagging unauthorized remote-access triggers (like AnyDesk prompts) and deceptive browser redirects before damage occurs.</p>
+            </div>
+            <div class="def-item">
+                <h3>DailySpark <span class="badge badge-public">Public + Fleet</span></h3>
+                <p>A guided interface for your daily routine. DailySpark helps users build sharp defense habits through daily modules designed to reinforce scam pattern recognition, reaction speed, and digital safety.</p>
+            </div>
+        </div>
+    </div>
 
-    <!-- DailySpark Readiness Score & Observer Console Preview -->
+    <!-- DailySpark & Observer Console Preview -->
     <section class="preview-section">
         <h2 style="color: var(--navy); margin-top: 0;">How DailySpark & the Observer Console Work Together</h2>
         <div class="preview-grid">
             <div class="preview-card">
-                <h3>5-Minute Daily Readiness Score (0–100)</h3>
-                <p>Every daily check-in blends five quick, interactive modules designed to keep digital habits sharp without medical labels or complex jargon:</p>
-                <ul style="padding-left: 1.2rem; margin-bottom: 0;">
-                    <li><strong>Ripped From the Headlines:</strong> <em>SentryAlert</em> briefings and interactive <em>ScamSandbox</em> drills modeled directly on active fraud schemes.</li>
-                    <li><strong>Weekly Refreshed Challenges:</strong> <em>Hardware Puzzles</em>, <em>Icon Matching</em>, and plain-English <em>IT Quizzes</em> expanded on a regular schedule.</li>
-                    <li><strong>35-Day Confidence Trend:</strong> Each completed session updates a simple 0–100 Daily Readiness Score so pilots and family Observers can track consistency over time.</li>
+                <h3>DailySpark Defense Suite <span class="badge badge-public">Public + Fleet</span></h3>
+                <p style="font-size: 0.92rem; margin-top: 0;">Every daily check-in blends five quick, interactive modules designed to keep digital habits sharp without medical labels or complex jargon:</p>
+                <ul style="padding-left: 1.2rem; margin-bottom: 1.5rem;">
+                    <li><strong>Ripped From the Headlines:</strong> Weekly-refreshed <em>SentryAlert</em> briefings and interactive <em>ScamSandbox</em> drills modeled directly on active fraud schemes.</li>
+                    <li><strong>Hands-On Skill Builders:</strong> <em>Hardware Assembly Puzzles</em>, <em>Icon Investigator</em> matching, and plain-English <em>IT Quizzes</em>.</li>
+                    <li><strong>Public App Scope:</strong> The Google Play app includes daily modules, scoring, streaks, and optional opt-in step tracking (future release).</li>
                 </ul>
+                <a href="dailyspark.html" class="btn-inline">Explore DailySpark & Screenshots →</a>
             </div>
             <div class="preview-card">
-                <h3>Aegis Nexus Console (Observer View)</h3>
-                <p style="font-size: 0.92rem; margin-top: 0;">Managed fleet tablets sync anonymized readiness scores, daily completion streaks, and Sentinel protection status to a private family dashboard—offering peace of mind without exposing private messages or browsing history.</p>
+                <h3>Observer Console <span class="badge badge-fleet">Fleet Only</span></h3>
+                <p style="font-size: 0.92rem; margin-top: 0;">Available exclusively in managed Fleet deployments. Syncs anonymized readiness summaries to a private family dashboard without exposing personal messages or browsing history:</p>
+                <ul style="padding-left: 1.2rem; margin-bottom: 0.5rem;">
+                    <li><strong>Daily Score & Streak:</strong> View completion status, 0–100 score trends, and multi-day streaks at a glance.</li>
+                    <li><strong>Connection Status:</strong> Confirm device heartbeat and active Sentinel protection state.</li>
+                </ul>
                 <img src="assets/console_preview.png" alt="Aegis Nexus Console preview showing Readiness Score 94/100, Pilot Linked protection status, and device check-in telemetry" class="console-shot">
             </div>
         </div>
     </section>
 
-      <!-- Service Matrix Table -->
-      <h2>Hardware & Deployment Matrix</h2>
-      <table class="service-table">
-          <thead>
-              <tr>
-                  <th>Capability</th>
-                  <th>Aegis Fleet Tablet<br><small style="color:#aaa;">(Pathway 4)</small></th>
-                  <th>BYOD Tablet<br><small style="color:#aaa;">(Pathway 3)</small></th>
-                  <th>Aegis Companion Phone<br><small style="color:#aaa;">(Pathway 2)</small></th>
-                  <th>BYOD Personal Phone<br><small style="color:#aaa;">(Pathway 1)</small></th>
-              </tr>
-          </thead>
-          <tbody>
-              <tr>
-                  <td>DailySpark Defense Suite</td>
-                  <td>Included</td>
-                  <td>Included</td>
-                  <td>Included (Connected Profile)</td>
-                  <td>Standalone App Only</td>
-              </tr>
-              <tr>
-                  <td>Aegis Sentinel Intent Triage</td>
-                  <td>Full System Oversight</td>
-                  <td>Work Container Boundary</td>
-                  <td>Kiosk Allowlist Restricted</td>
-                  <td>Not Supported</td>
-              </tr>
-              <tr>
-                  <td>Observer Remote Controls</td>
-                  <td>Full Remote Lockout & Release</td>
-                  <td>Work Container Lockout</td>
-                  <td>Centralized Profile Management</td>
-                  <td>Not Supported</td>
-              </tr>
-              <tr>
-                  <td>Aegis Titan (Local AI Engine)</td>
-                  <td>Included (Secure Tunnel)</td>
-                  <td>Included (Secure Tunnel)</td>
-                  <td>Included (Connected Profile)</td>
-                  <td>Not Supported</td>
-              </tr>
-              <tr>
-                  <td>Managed Hotspot Tethering</td>
-                  <td>Client (Connects to Hotspot)</td>
-                  <td>Client (Connects to Hotspot)</td>
-                  <td>Dedicated Secure Host (BYOS)</td>
-                  <td>Carrier Dependent / Unmanaged</td>
-              </tr>
-              <tr>
-                  <td>Curated Conveniences & E-Readers</td>
-                  <td>Sandboxed (Streaming & Books)</td>
-                  <td>Personal Profile Isolated</td>
-                  <td>Allowlisted Reading Apps</td>
-                  <td>Unrestricted / Self-Managed</td>
-              </tr>
-              <tr>
-                  <td>Device Hardware Foundation</td>
-                  <td>Pre-Hardened Samsung Galaxy Tab</td>
-                  <td>Supported Samsung Galaxy Tab (Android 13+)</td>
-                  <td>Pre-Hardened Samsung Galaxy Phone</td>
-                  <td>Self-Guided User Hardware</td>
-              </tr>
-          </tbody>
-      </table>
+    <!-- Service Matrix Table -->
+    <h2>Hardware & Deployment Matrix</h2>
+    <table class="service-table">
+        <thead>
+            <tr>
+                <th>Capability</th>
+                <th>Aegis Fleet Tablet<br><small style="color:#aaa;">(Pathway 4)</small></th>
+                <th>BYOD Tablet<br><small style="color:#aaa;">(Pathway 3)</small></th>
+                <th>Aegis Companion Phone<br><small style="color:#aaa;">(Pathway 2)</small></th>
+                <th>BYOD Personal Phone<br><small style="color:#aaa;">(Pathway 1)</small></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>DailySpark Defense Suite</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Included (Connected Profile)</td>
+                <td>Standalone App Only</td>
+            </tr>
+            <tr>
+                <td>Aegis Sentinel Intent Triage</td>
+                <td>Full System Oversight</td>
+                <td>Work Container Boundary</td>
+                <td>Kiosk Allowlist Restricted</td>
+                <td>Not Supported</td>
+            </tr>
+            <tr>
+                <td>Observer Remote Controls</td>
+                <td>Full Remote Lockout & Release</td>
+                <td>Work Container Lockout</td>
+                <td>Centralized Profile Management</td>
+                <td>Not Supported</td>
+            </tr>
+            <tr>
+                <td>Aegis Titan (Local AI Engine)</td>
+                <td>Included (Secure Tunnel)</td>
+                <td>Included (Secure Tunnel)</td>
+                <td>Included (Connected Profile)</td>
+                <td>Not Supported</td>
+            </tr>
+            <tr>
+                <td>Managed Hotspot Tethering</td>
+                <td>Client (Connects to Hotspot)</td>
+                <td>Client (Connects to Hotspot)</td>
+                <td>Dedicated Secure Host (BYOS)</td>
+                <td>Carrier Dependent / Unmanaged</td>
+            </tr>
+            <tr>
+                <td>Curated Conveniences & E-Readers</td>
+                <td>Sandboxed (Streaming & Books)</td>
+                <td>Personal Profile Isolated</td>
+                <td>Allowlisted Reading Apps</td>
+                <td>Unrestricted / Self-Managed</td>
+            </tr>
+            <tr>
+                <td>Device Hardware Foundation</td>
+                <td>Pre-Hardened Samsung Galaxy Tab</td>
+                <td>Supported Samsung Galaxy Tab (Android 13+)</td>
+                <td>Pre-Hardened Samsung Galaxy Phone</td>
+                <td>Self-Guided User Hardware</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
 <div class="container" style="margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1.5rem; color: #666; font-size: 0.85rem; line-height: 1.6;">
@@ -161,7 +175,7 @@
 </div>
 
 <footer>
-    &copy; 2026 AegisNexus.ai | <a href="index.html" class="back-link">Return to Home</a> | <a href="story.html" class="back-link">Our Story</a>
+    © 2026 AegisNexus.ai | <a href="index.html" class="back-link">Return to Home</a> | <a href="story.html" class="back-link">Our Story</a> | <a href="progress.html" class="back-link">Our Progress</a>
 </footer>
 
 </body>
